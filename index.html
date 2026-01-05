@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Web Kelas 8B</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  background:#fff;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND ANIMASI */
+.bg-gradient{
+  position:fixed;
+  width:200%;
+  height:200%;
+  background:linear-gradient(60deg,#ffffff,#f3f3ff,#f0f0f0,#ffffff);
+  animation:bgMove 18s linear infinite;
+  z-index:-4;
+}
+@keyframes bgMove{
+  0%{transform:translate(0,0);}
+  100%{transform:translate(-50%,-50%);}
+}
+
+/* PARTIKEL WARNA-WARNI */
+.particles span{
+  position:fixed;
+  bottom:-20px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  animation:float 15s linear infinite;
+  opacity:0.8;
+  z-index:-3;
+}
+@keyframes float{
+  0%{transform:translateY(0) scale(0.5);opacity:0;}
+  30%{opacity:1;}
+  100%{transform:translateY(-110vh) scale(1.2);opacity:0;}
+}
+
+/* KONTEN */
+.container{
+  max-width:900px;
+  margin:40px auto;
+  padding:20px;
+}
+
+/* HEADER */
+.header{
+  background:rgba(255,255,255,0.95);
+  border-radius:20px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+  animation:floatBox 3s ease-in-out infinite;
+}
+@keyframes floatBox{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+/* FOTO THUMBNAIL */
+.thumbnail{
+  width:100%;
+  height:220px;
+  border-radius:18px;
+  overflow:hidden;
+  margin-bottom:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+.thumbnail img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.kelas{
+  font-size:48px;
+  font-weight:bold;
+}
+
+.subtitle{
+  margin-top:10px;
+  color:#555;
+}
+
+.section-title{
+  margin:40px 0 15px;
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+}
+
+/* TOMBOL */
+.btn{
+  display:block;
+  margin:0 auto 20px;
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:#000;
+  color:#fff;
+  font-size:14px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.btn:hover{
+  transform:scale(1.05);
+  opacity:0.85;
+}
+
+/* BOX TOGGLE */
+.toggle-box{
+  max-height:0;
+  overflow:hidden;
+  transition:0.6s ease;
+}
+.toggle-box.show{
+  max-height:1400px;
+}
+
+.box{
+  background:rgba(255,255,255,0.95);
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+.box ul{
+  list-style:none;
+  font-size:14px;
+  color:#333;
+  line-height:1.8;
+}
+
+.box li::before{
+  content:"• ";
+  font-weight:bold;
+}
+
+.box h4{
+  margin-top:15px;
+}
+
+/* FOOTER */
+.powered{
+  text-align:center;
+  margin:40px 0;
+  font-size:14px;
+  color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-gradient"></div>
+
+<!-- PARTIKEL -->
+<div class="particles">
+  <span style="left:5%;background:#ff4d4d;"></span>
+  <span style="left:15%;background:#4d79ff;"></span>
+  <span style="left:25%;background:#4dff88;"></span>
+  <span style="left:35%;background:#ffd24d;"></span>
+  <span style="left:45%;background:#c44dff;"></span>
+  <span style="left:55%;background:#ff944d;"></span>
+  <span style="left:65%;background:#66ffff;"></span>
+  <span style="left:75%;background:#ff66cc;"></span>
+  <span style="left:85%;background:#99ff66;"></span>
+  <span style="left:95%;background:#6699ff;"></span>
+</div>
+
+<div class="container">
+
+  <div class="header">
+
+    <!-- FOTO KELAS -->
+    <div class="thumbnail">
+      <img src="foto-kelas.jpg" alt="Foto Kelas 8B">
+    </div>
+
+    <div class="kelas">KELAS 8B</div>
+    <div class="subtitle">Website Resmi Kelas</div>
+
+  </div>
+
+  <!-- STRUKTUR KELAS -->
+  <div class="section-title">STRUKTUR KELAS</div>
+  <button class="btn" onclick="toggleStruktur()">Lihat Struktur Kelas</button>
+
+  <div class="toggle-box" id="struktur">
+    <div class="box">
+      <ul>
+        <li><b>Wali Kelas</b> : Bu Noenoek</li>
+        <li><b>Ketua Kelas</b> : Kelvin</li>
+        <li><b>Wakil Ketua</b> : Radit</li>
+        <li><b>Bendahara</b> : Jessica</li>
+        <li><b>Sekertaris 1</b> : Syifa</li>
+        <li><b>Sekertaris 2</b> : Jhia</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- JADWAL -->
+  <div class="section-title">JADWAL PELAJARAN</div>
+  <button class="btn" onclick="toggleJadwal()">Lihat Jadwal Pelajaran</button>
+
+  <div class="toggle-box" id="jadwal">
+    <div class="box">
+      <h4>SENIN</h4>
+      <ul><li>UPACARA</li><li>UPACARA</li><li>PENJAS</li><li>PENJAS</li><li>MATEMATIKA</li><li>MATEMATIKA</li><li>INFORMATIKA</li><li>INFORMATIKA</li><li>BK</li></ul>
+
+      <h4>SELASA</h4>
+      <ul><li>LITERASI / DHUHA</li><li>LITERASI / DHUHA</li><li>MATEMATIKA</li><li>MATEMATIKA</li><li>B. INGGRIS</li><li>B. INDONESIA</li><li>B. INDONESIA</li><li>IPA</li><li>IPA</li></ul>
+
+      <h4>RABU</h4>
+      <ul><li>BTQ</li><li>BTQ</li><li>IPA</li><li>IPA</li><li>B. INDONESIA</li><li>B. INDONESIA</li><li>IPS</li><li>IPS</li><li>BADER</li></ul>
+
+      <h4>KAMIS</h4>
+      <ul><li>SENAM PAGI</li><li>SENAM PAGI</li><li>AGAMA</li><li>AGAMA</li><li>IPS</li><li>B. INGGRIS</li><li>B. INGGRIS</li><li>PANCASILA</li><li>PANCASILA</li></ul>
+
+      <h4>JUMAT</h4>
+      <ul><li>JUMAT PAGI</li><li>MBG</li><li>ISTIRAHAT</li><li>SENI BUDAYA</li><li>SENI BUDAYA</li></ul>
+    </div>
+  </div>
+
+  <div class="powered">Powered by ArditStecu</div>
+
+</div>
+
+<script>
+function playClick(){
+  const ctx=new(window.AudioContext||window.webkitAudioContext)();
+  const o=ctx.createOscillator();
+  const g=ctx.createGain();
+  o.frequency.value=800;
+  g.gain.value=0.15;
+  o.connect(g);
+  g.connect(ctx.destination);
+  o.start();
+  o.stop(ctx.currentTime+0.08);
+}
+function toggleStruktur(){
+  playClick();
+  document.getElementById("struktur").classList.toggle("show");
+}
+function toggleJadwal(){
+  playClick();
+  document.getElementById("jadwal").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
